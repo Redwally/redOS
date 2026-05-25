@@ -1,0 +1,5 @@
+matplotlib>=3.5.0
+numpy>=1.21.0
+requests>=2.27.0
+asteval>=0.9.27
+ping3>=4.0.0
