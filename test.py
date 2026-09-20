@@ -39,7 +39,7 @@ def test_imports():
         errors.append(("handlers.commands", e))
     
     try:
-        import system_module
+        import system_command
         print("✓ system_module")
     except Exception as e:
         print(f"✗ system_module: {e}")

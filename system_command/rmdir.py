@@ -1,7 +1,11 @@
 import os
 import state
-from utils import info
+import shutil
+from driver import info
 
+
+def description():
+    return "Remove a directory and its contents from the virtual filesystem."
 
 
 def run(args):
@@ -10,15 +14,13 @@ def run(args):
         return 
     current_file = os.path.abspath(__file__)
     
-
-    file_path = os.path.join(state.current_directory, args[0])
+    file_path = state.resolve_virtual_path(args[0])
 
     try:
-        os.remove(file_path)
-        print(f"File deleted: {args[0]}")
+        shutil.rmtree(file_path)
+        print(f"Folder deleted: {args[0]}")
     except FileNotFoundError:
         print(f"{args[0]} does not exist.")
-    except IsADirectoryError:
-        print(f"{args[0]} is a directory. Use rmdir to remove directories.")
     except Exception as e:
         print(f"Error deleting file: {e}")
+

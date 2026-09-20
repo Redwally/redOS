@@ -14,14 +14,18 @@ aeval.symtable['log'] = math.log
 aeval.symtable['pi'] = math.pi
 aeval.symtable['e'] = math.e
 
+def description():
+    return "Evaluate a mathematical expression using Python-like syntax."
+
+
 def run(args):
     args = args[0]
     try:
         result = aeval(f"{args}")
         print(f"result: {result}")
     except Exception as e:
-        print("Error with calc: {e}")
-    
+        print(f"Error with calc: {e}")
+
 
 def help():
     description = (
